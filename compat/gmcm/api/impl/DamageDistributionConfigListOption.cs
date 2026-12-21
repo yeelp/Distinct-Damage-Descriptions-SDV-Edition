@@ -1,11 +1,12 @@
 using System;
+
 using DistinctDamageDescriptionsSDV.Config.Reader;
 
 namespace DistinctDamageDescriptionsSDV.Compat.GMCM.API.Impl;
 
 internal sealed class DamageDistributionConfigListOption : AbstractConfigListOption
 {
-    internal DamageDistributionConfigListOption(int index, int width, int height, Func<string> getVal) : base(index, width, height, getVal) {}
+    internal DamageDistributionConfigListOption(int index, Func<string> getVal) : base(index, getVal) {}
 
     public override bool Validate(string val)
     {

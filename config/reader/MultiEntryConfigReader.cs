@@ -9,19 +9,19 @@ internal abstract class MultiEntryConfigReader<T> : IDDDConfigReader
 {
     private readonly string _name;
     private readonly IDDDConfiguration<T> _config;
-    private readonly string[] _configList;
+    private readonly Func<string[]> _configListGetter;
 
     private readonly bool _shouldTime;
 
-    protected MultiEntryConfigReader(string name, string[] configList, IDDDConfiguration<T> config, bool shouldTime)
+    protected MultiEntryConfigReader(string name, Func<string[]> configListGetter, IDDDConfiguration<T> config, bool shouldTime)
     {
         _name = name;
-        _configList = configList;
+        _configListGetter = configListGetter;
         _config = config;
         _shouldTime = shouldTime;
     }
 
-    protected MultiEntryConfigReader(string name, string[] configList, IDDDConfiguration<T> config) : this(name, configList, config, false) {}
+    protected MultiEntryConfigReader(string name, Func<string[]> configListGetter, IDDDConfiguration<T> config) : this(name, configListGetter, config, false) {}
 
     public string GetName()
     {
@@ -36,8 +36,9 @@ internal abstract class MultiEntryConfigReader<T> : IDDDConfigReader
         {
             stopwatch = Stopwatch.StartNew();
         }
-        foreach (string s in _configList)
+        foreach (string s in _configListGetter())
         {
+            Logger.GetInstance().Debug(s);
             if(ConfigReadingRegex.IsComment(s))
             {
                 continue;

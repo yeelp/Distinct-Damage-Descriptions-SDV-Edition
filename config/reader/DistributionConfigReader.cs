@@ -10,7 +10,7 @@ internal abstract class DistributionConfigReader<T> : MapParsingConfigReader<T> 
 {
     private readonly Func<IDictionary<IDDDDamageType, float>, T> _factory;
 
-    public DistributionConfigReader(string name, string[] configList, IDDDConfiguration<T> config, bool shouldTime, Func<IDictionary<IDDDDamageType, float>, T> factory) : base(name, configList, config, shouldTime)
+    public DistributionConfigReader(string name, Func<string[]> configList, IDDDConfiguration<T> config, bool shouldTime, Func<IDictionary<IDDDDamageType, float>, T> factory) : base(name, configList, config, shouldTime)
     {
         _factory = factory;
     }
@@ -19,12 +19,12 @@ internal abstract class DistributionConfigReader<T> : MapParsingConfigReader<T> 
     {
         if(!ValidateEntry(s))
         {
-            throw new FormatException($"{s} is not a valid entry for {GetName()}!");
+            ConfigReadingUtilities.ThrowFormatException($"{s} is not a valid entry for {GetName()}!");
         }
         IDictionary<IDDDDamageType, float> dict = ConfigReadingUtilities.ParseMap(this, s, ConfigReadingUtilities.ParseDamageType, float.Parse);
         if(!PostValidation(dict))
         {
-            throw new ArgumentException($"The resulting parsed config entry {StringUtils.DictionaryToString(dict, (t) => t.GetName(), (v) => v.ToString())} is invalid for {GetName()}!");
+            ConfigReadingUtilities.ThrowArgumentException($"The resulting parsed config entry {StringUtils.DictionaryToString(dict, (t) => t.GetName(), (v) => v.ToString())} is invalid for {GetName()}!");
         }
         return _factory(dict);
     }

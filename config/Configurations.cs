@@ -31,18 +31,18 @@ public sealed class DDDConfigurations
     
     public static void Init()
     {
-        DamageCategory dmgCat = DistinctDamageDescriptions.Config.Damage;
-        ResistCategory resistCat = DistinctDamageDescriptions.Config.Resistances;
-        DDDConfigLoader.GetInstance().EnqueueAll(new DamageDistributionConfigReader("Item Damage", dmgCat.ItemDamage, Items), 
+        static DamageCategory dmgCat() => DistinctDamageDescriptions.Config.Damage;
+        static ResistCategory resistCat() => DistinctDamageDescriptions.Config.Resistances;
+        DDDConfigLoader.GetInstance().EnqueueAll(new DamageDistributionConfigReader("Item Damage", () => dmgCat().ItemDamage, Items), 
         new ArmorResistancesConfigReader(),
-        new DamageDistributionConfigReader("Monster Damage", dmgCat.MonsterDamage, MonsterDamage),
+        new DamageDistributionConfigReader("Monster Damage", () => dmgCat().MonsterDamage, MonsterDamage),
         new ResistancesConfigReader(),
-        new DamageDistributionConfigReader("Monster Projectile Damage", dmgCat.MonsterProjectileDamage, MonsterProjectiles),
-        new DamageDistributionConfigReader("Slingshot Projectile Damage", dmgCat.SlingshotDamage, SlingshotProjectiles),
+        new DamageDistributionConfigReader("Monster Projectile Damage", () => dmgCat().MonsterProjectileDamage, MonsterProjectiles),
+        new DamageDistributionConfigReader("Slingshot Projectile Damage", () => dmgCat().SlingshotDamage, SlingshotProjectiles),
         new TrinketProjectileDamageConfigReader(),
-        new SingleResistanceConfigReader("Cursed Doll Resistances", ModConsts.CURSED_DOLL_KEY, () => resistCat.CursedDollResistances, () => DefaultValues.CURSED_DOLL_RESISTANCES),
-        new SingleResistanceConfigReader("Skeleton Mage Resistances", ModConsts.SKELETON_MAGE_KEY, () => resistCat.SkeletonMageResistances, () => DefaultValues.SKELETON_MAGE_RESISTANCES),
-        new SingleDamageDistributionConfigReader("Skeleton Mage Projectile Damage Distribution", () => dmgCat.SkeletonMageProjectileDamage, () => DefaultValues.SKELETON_MAGE_PROJECTILE_DAMAGE, (dist) => MonsterProjectiles.Put(ModConsts.SKELETON_MAGE_KEY, dist)));
+        new SingleResistanceConfigReader("Cursed Doll Resistances", ModConsts.CURSED_DOLL_KEY, () => resistCat().CursedDollResistances, () => DefaultValues.CURSED_DOLL_RESISTANCES),
+        new SingleResistanceConfigReader("Skeleton Mage Resistances", ModConsts.SKELETON_MAGE_KEY, () => resistCat().SkeletonMageResistances, () => DefaultValues.SKELETON_MAGE_RESISTANCES),
+        new SingleDamageDistributionConfigReader("Skeleton Mage Projectile Damage Distribution", () => dmgCat().SkeletonMageProjectileDamage, () => DefaultValues.SKELETON_MAGE_PROJECTILE_DAMAGE, (dist) => MonsterProjectiles.Put(ModConsts.SKELETON_MAGE_KEY, dist)));
     }
 
     public static void Reset()

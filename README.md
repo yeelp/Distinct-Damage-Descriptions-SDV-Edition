@@ -12,7 +12,7 @@ Adding D&D style damage types to Stardew Valley to enhance the combat!
 ## About
 Distinct Damage Descriptions: SDV Edition (shortened to DDDSDV) is a combat overhaul mod, aiming to bring tabletop RPG combat to Stardew Valley. With it, it brings new damage calculation systems that change the way monsters and farmers take damage. Clothes and boots now provide armor effectiveness which determine what damage types your total defense is actually effective against.
 
-Monsters can be weak or immune to damage, adding an incentive to potentially bringing different weapons, and not just endgame Infinity weapons.
+Monsters can be weak, resistant or immune to particular damage types, adding an incentive to potentially bringing different weapons, and not just endgame Infinity weapons.
 
 DDDSDV is based off the [Minecraft mod with the same name](https://github.com/yeelp/Distinct-Damage-Descriptions) (hence the 'SDV Edition' subtitle).
 

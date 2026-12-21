@@ -8,7 +8,7 @@ internal sealed class TrinketProjectileDamageConfigReader : DamageDistributionCo
 {
     internal sealed class SpriteHintConfigReader : MultiEntryConfigReader<string>
     {
-        internal SpriteHintConfigReader() : base("Trinket Projectile Sprite Hints", DistinctDamageDescriptions.Config.Damage.SpriteToTrinketHint, DDDTrinketProjectileConfiguration.SPRITE_HINTS) {}
+        internal SpriteHintConfigReader() : base("Trinket Projectile Sprite Hints", () => DistinctDamageDescriptions.Config.Damage.SpriteToTrinketHint, DDDTrinketProjectileConfiguration.SPRITE_HINTS) {}
         protected override Tuple<string, string> ReadEntry(string s)
         {
             string[] entry = s.Split(";");
@@ -18,7 +18,7 @@ internal sealed class TrinketProjectileDamageConfigReader : DamageDistributionCo
     
     internal static IDDDConfigReader SPRITE_HINT_READER = new SpriteHintConfigReader();
 
-    public TrinketProjectileDamageConfigReader() : base("Trinket Projectile Damage", DistinctDamageDescriptions.Config.Damage.TrinketDamage, DDDConfigurations.TrinketProjectiles) {}
+    public TrinketProjectileDamageConfigReader() : base("Trinket Projectile Damage", () => DistinctDamageDescriptions.Config.Damage.TrinketDamage, DDDConfigurations.TrinketProjectiles) {}
 
     public override void Read()
     {

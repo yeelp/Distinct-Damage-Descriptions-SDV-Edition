@@ -2,7 +2,9 @@ using DistinctDamageDescriptionsSDV.Compat.GMCM.API;
 using DistinctDamageDescriptionsSDV.Compat.GMCM.API.Impl;
 using DistinctDamageDescriptionsSDV.Config;
 using DistinctDamageDescriptionsSDV.Config.Reader;
+
 using Microsoft.Xna.Framework.Input;
+
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 
@@ -89,7 +91,7 @@ public sealed class GMCMCompat : ICompat
         }
         else if(button.TryGetKeyboard(out Keys key))
         {
-            curr?.ProcessRawKeyboardInput((char) key);
+            curr?.ProcessRawKeyboardInput(key);
         }
     }
 

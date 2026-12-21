@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+
 using DistinctDamageDescriptionsSDV.API;
 using DistinctDamageDescriptionsSDV.API.Impl;
 using DistinctDamageDescriptionsSDV.Registries;
@@ -50,6 +51,22 @@ internal sealed class ConfigReadingUtilities
             return v;
         }
         throw exceptionSup();
+    }
+
+    internal static void ThrowFormatException(string msg)
+    {
+        SendErrorMessageAndThrow(msg, (s) => new FormatException(s));
+    }
+
+    internal static void ThrowArgumentException(string msg)
+    {
+        SendErrorMessageAndThrow(msg, (s) => new ArgumentException(s));
+    }
+
+    private static void SendErrorMessageAndThrow<X>(string msg, Func<string, X> exception) where X : Exception
+    {
+        Logger.GetInstance().Err(msg);
+        throw exception(msg);
     }
 
     public static IDDDDamageType ParseDamageType(string s)

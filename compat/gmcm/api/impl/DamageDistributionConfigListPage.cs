@@ -8,6 +8,6 @@ internal sealed class DamageDistributionConfigListPage : AbstractConfigListPage
 
     internal override AbstractConfigListOption CreateConfigListOption(string v, int index)
     {
-        return new DamageDistributionConfigListOption(index, 600, AbstractConfigListOption.HEIGHT, () => v);
+        return new DamageDistributionConfigListOption(index, () => v);
     }
 }

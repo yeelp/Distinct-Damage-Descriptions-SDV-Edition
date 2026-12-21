@@ -65,7 +65,7 @@ namespace DistinctDamageDescriptionsSDV
             Instance = this;
             ModDirectory = helper.DirectoryPath;
             Logger.CreateLogger(Monitor);
-            Config = helper.ReadConfig<ModConfig>() ?? new ModConfig();
+            Config = helper.ReadConfig<ModConfig>();
             Sprites.Reload(helper);
             Sounds.Reload();
             DDDEffects.Register(helper);

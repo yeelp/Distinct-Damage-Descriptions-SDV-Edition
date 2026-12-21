@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 using StardewModdingAPI;
 
 namespace DistinctDamageDescriptionsSDV.Compat.GMCM.API.Impl;
@@ -58,16 +59,7 @@ internal abstract class AbstractConfigPage : IConfigPage
         return;
     }
 
-    public void ProcessRawKeyboardInput(char input)
-    {
-        if(char.IsControl(input))
-        {
-            return;
-        }
-        ProcessFilteredKeyboardInput(input);
-    }
-
-    protected virtual void ProcessFilteredKeyboardInput(char input)
+    public virtual void ProcessRawKeyboardInput(Keys input)
     {
         //nothing as default, meant for overrides
     }

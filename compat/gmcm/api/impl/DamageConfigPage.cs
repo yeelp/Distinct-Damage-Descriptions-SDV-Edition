@@ -27,7 +27,7 @@ internal sealed class DamageConfigPage : AbstractConfigPage
         {
             "Set the item damage distributions for anything in the game.",
             "Each entry is of the form id;[(t, a)] where:",
-            "- id is qualified item id of the weapon/tool (e.g. (W)61 or (T)GoldAxe)",
+            "- id is qualified item id of the weapon/tool (e.g. (W)61 or (T)GoldAxe).",
             "- [(t, a)] is a list of tuples (t, a) separated by commas, that list the percent of each damage type the tool or weapon does.",
             "- t is the type of damage. Can use 's', 'p', 'b' instead for slashing, piercing or bludgeoning.",
             "- a is the percent of damage inflicted by this weapon that will count as this type. If a is 0, it is ignored.",
@@ -46,7 +46,7 @@ internal sealed class DamageConfigPage : AbstractConfigPage
         {
             "Set the damage distributions monsters use when attacking the farmer.",
             "Each entry is of the form id;[(t, a)] where:",
-            "- id is internal id of the monster (e.g. Green Slime)",
+            "- id is internal id of the monster (e.g. Green Slime).",
             "- [(t, a)] is a list of tuples (t, a) separated by commas, that list the percent of each damage type the monster does.",
             "- t is the type of damage. Can use 's', 'p', 'b' instead for slashing, piercing or bludgeoning.",
             "- a is the percent of damage inflicted by this monster that will count as this type. If a is 0, it is ignored.",
@@ -60,12 +60,12 @@ internal sealed class DamageConfigPage : AbstractConfigPage
 
     readonly IConfigPage TrinketDamage = new DamageDistributionConfigListPage(
         "Trinket Damage",
-        "Set damage distributions for projectiles fried from trinkets.",
+        "Set damage distributions for projectiles fired from trinkets.",
         new string[]
         {
             "Set the damage distributions used for projectiles fired via trinkets.",
             "Each entry is of the form id;[(t, a)] where:",
-            "- id is the qualified item id of the trinket (e.g. (TR)MagicQuiver))",
+            "- id is the qualified item id of the trinket (e.g. (TR)MagicQuiver).",
             "- [(t, a)] is a list of tuples (t, a) separated by commas, that list the percent of each damage type the trinket projectile does.",
             "- t is the type of damage. Can use 's', 'p', 'b' instead for slashing, piercing or bludgeoning.",
             "- a is the percent of damage inflicted by this trinket that will count as this type. If a is 0, it is ignored.",

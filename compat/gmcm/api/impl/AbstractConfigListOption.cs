@@ -10,10 +10,11 @@ using StardewValley.Menus;
 
 namespace DistinctDamageDescriptionsSDV.Compat.GMCM.API.Impl;
 
-//TODO Need an actual ConfigListPage that handles lists similar to DDD's config in Minecraft.
 internal abstract class AbstractConfigListOption : AbstractConfigOption<string>
 {
-    internal static readonly int HEIGHT = 60;
+    internal static readonly int HEIGHT = 60, WIDTH = 600;
+    private static readonly int PADDING = 32;
+    private static readonly Vector2 TEXT_OFFSET = new(16, 12);
 
     private abstract class Button
     {
@@ -68,6 +69,11 @@ internal abstract class AbstractConfigListOption : AbstractConfigOption<string>
             Game1.playSound("coin");
             parent.InsertOptionAt(owner.Index);
         }
+
+        internal void ForceActionPerformed(AbstractConfigListPage parent, AbstractConfigListOption owner)
+        {
+            ActionPerformed(parent, owner);
+        }
     }
 
     private sealed class RemoveButton : Button
@@ -103,6 +109,8 @@ internal abstract class AbstractConfigListOption : AbstractConfigOption<string>
         Index = index;
     }
 
+    internal AbstractConfigListOption(int index, Func<string> getVal) : this(index, WIDTH, HEIGHT, getVal) {}
+
     public override void AddConfigOptionAfterDescription(IManifest manifest, IGenericModConfigMenuApi menu)
     {
         return;
@@ -116,19 +124,19 @@ internal abstract class AbstractConfigListOption : AbstractConfigOption<string>
     internal void Draw(SpriteBatch batch, Vector2 pos)
     {
         //borrowing from GMCM ModConfigMenu+WideTextbox, assuming that the source rectangle here is the tex coords.
-        pos = new(pos.X - 300, pos.Y);
+        pos = new(pos.X - _textbox.Width / 2, pos.Y);
         _textbox.X = (int) pos.X;
         _textbox.Y = (int) pos.Y;
         IClickableMenu.drawTextureBox(batch, Game1.menuTexture, new Rectangle(0, 256, HEIGHT, HEIGHT), (int) pos.X, (int) pos.Y, _textbox.Width, _textbox.Height, Color.White);
         string text = _textbox.Text;
         Vector2 textSize;
-        int maxWidth = _textbox.Width - 32; //margins
+        int maxWidth = _textbox.Width - PADDING; //margins
         for(textSize = Game1.smallFont.MeasureString(_textbox.Text); textSize.X > maxWidth; text = _textbox.Selected ? text[1..] : text[..(text.Length-1)], textSize = Game1.smallFont.MeasureString(text));
         if(DateTime.UtcNow.Millisecond % 1000 >= 500 && _textbox.Selected)
         {
-            batch.Draw(Game1.staminaRect, new Rectangle((int) pos.X + 16 + (int) textSize.X, (int) pos.Y + 8, 4, 32), Game1.textColor);
+            batch.Draw(Game1.staminaRect, new Rectangle((int) pos.X + (int) TEXT_OFFSET.X + (int) textSize.X, (int) pos.Y + 8, 4, 32), Game1.textColor);
         }
-        batch.DrawString(Game1.smallFont, text, pos + new Vector2(16, 12), Game1.textColor);
+        batch.DrawString(Game1.smallFont, text, pos + TEXT_OFFSET, Game1.textColor);
         Vector2 mousePos = new(Game1.getMouseX(), Game1.getMouseY());
         Vector2 buttonPos = new(pos.X + _textbox.Width + 20, pos.Y);
         _add.Draw(batch, buttonPos, mousePos);
@@ -141,14 +149,34 @@ internal abstract class AbstractConfigListOption : AbstractConfigOption<string>
         if(_textbox.X < pos.X && pos.X < _textbox.X + _textbox.Width && _textbox.Y < pos.Y && pos.Y < _textbox.Y + _textbox.Height)
         {
             Logger.GetInstance().Debug($"Clicked Textbox with contents: {_textbox.Text}");
-            _textbox.Selected = true;
+            Select();
         }
         else
         {
-            _textbox.Selected = false;
+            Deselect();
             _add.TryClick(parent, this, pos);
             _remove.TryClick(parent, this, pos);
         }
+    }
+
+    internal bool IsSelected()
+    {
+        return _textbox.Selected;
+    }
+
+    internal void Select()
+    {
+        _textbox.Selected = true;
+    }
+
+    internal void Deselect()
+    {
+        _textbox.Selected = false;
+    }
+
+    internal void EnterPressed(AbstractConfigListPage parent)
+    {
+        _add.ForceActionPerformed(parent, this);
     }
 
     internal bool Validate()

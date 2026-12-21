@@ -44,8 +44,8 @@ internal sealed class CorePage : AbstractConfigPage
     );
 
     readonly IConfigPage Damage = new DamageConfigPage();
-
     readonly IConfigPage Compat = new CompatConfigPage();
+    readonly IConfigPage Resist = new ResistConfigPage();
     public CorePage() : base("Core") {}
 
     public override string GetPageID()
@@ -64,6 +64,7 @@ internal sealed class CorePage : AbstractConfigPage
         DebugMode.AddConfigOption(manifest, menu);
         DebugHarmony.AddConfigOption(manifest, menu);
         AddSubPage(manifest, Damage, menu);
+        AddSubPage(manifest, Resist, menu);
         AddSubPage(manifest, Compat, menu);
         DamageFloorRule.AddConfigOption(manifest, menu);
     }

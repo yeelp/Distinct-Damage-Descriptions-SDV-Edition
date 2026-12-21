@@ -12,11 +12,11 @@ public sealed class ModConfig
 
     public bool DebugHarmony { get; set; } = false;
 
-    public DamageCategory Damage { get; } = new();
+    public DamageCategory Damage { get; set; } = new();
 
-    public ResistCategory Resistances { get; } = new();
+    public ResistCategory Resistances { get; set; } = new();
 
-    public CompatCategory Compat { get; } = new();
+    public CompatCategory Compat { get; set; } = new();
 
     public DamageFloorRule DamageFloorRule { get; set; } = DamageFloorRule.MIN_0_BOTH;
 }

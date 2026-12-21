@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 using StardewModdingAPI;
 
 namespace DistinctDamageDescriptionsSDV.Compat.GMCM.API;
@@ -23,5 +24,5 @@ internal interface IConfigPage
 
     void ProcessMouseButtonPress(GMCMCompat.MouseButton button, Vector2 cursorPos);
 
-    void ProcessRawKeyboardInput(char input);
+    void ProcessRawKeyboardInput(Keys input);
 }

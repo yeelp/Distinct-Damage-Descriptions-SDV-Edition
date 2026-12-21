@@ -4,6 +4,7 @@ using System.Linq;
 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 
 using StardewModdingAPI;
 
@@ -14,6 +15,7 @@ internal abstract class AbstractConfigListPage : AbstractConfigPage
     private static readonly string BASE_DESCRIPTION = new string[]
     {
         "Click the '+' and '-' buttons to add and remove elements from this list as you need.",
+        "While editing an item, you can press [ENTER] to add a new item and [TAB] to jump to the next",
         "When you click 'Save', all the items in the list are validated, and empty/invalid entries are removed.",
         "Clicking '-' on the last item will instead just erase it.",
         "Clicking 'Save' with only invalid entries will also just erase them.",
@@ -29,6 +31,8 @@ internal abstract class AbstractConfigListPage : AbstractConfigPage
     private AbstractConfigListOption[]? _options;
 
     private string[]? _cachedValues;
+
+    private bool WasLoaded = false;
 
     protected AbstractConfigListPage(string title, string? desc, string[] detailedDescription, Func<string[]> getVal, Action<string[]> setVal) : base(title, desc)
     {
@@ -62,10 +66,16 @@ internal abstract class AbstractConfigListPage : AbstractConfigPage
     {
         _cachedValues = _getter();
         _options = _getter().Select((s, i) => CreateConfigListOption(s, i)).ToArray();
+        EnsureMinimumOneEntry();
+        WasLoaded = true;
     }
 
     internal void ValidateAndSave()
     {
+        if(!WasLoaded)
+        {
+            Load();
+        }
         List<AbstractConfigListOption> validated = new();
         ActOnOptions((options) =>
         {
@@ -81,7 +91,12 @@ internal abstract class AbstractConfigListPage : AbstractConfigPage
         _options = validated.ToArray();
         _cachedValues = _options.Select((option) => option.GetTextboxContents().Trim()).ToArray();
         _setter(_cachedValues);
-        if(_options.Length == 0)
+        EnsureMinimumOneEntry();
+    }
+
+    private void EnsureMinimumOneEntry()
+    {
+        if(_options == null || _options.Length == 0)
         {
             _options = new AbstractConfigListOption[] {
                 CreateConfigListOption("", 0)
@@ -111,6 +126,38 @@ internal abstract class AbstractConfigListPage : AbstractConfigPage
             foreach(AbstractConfigListOption option in _options)
             {
                 option.OnClick(this, cursorPos);
+            }
+        }
+    }
+
+    public override void ProcessRawKeyboardInput(Keys input)
+    {
+        if(_options == null)
+        {
+            return;
+        }
+        if(input == Keys.Enter)
+        {
+            foreach(AbstractConfigListOption option in _options)
+            {
+                if(option.IsSelected())
+                {
+                    option.EnterPressed(this);
+                    ProcessRawKeyboardInput(Keys.Tab);
+                    return;
+                }
+            }
+        }
+        else if(input == Keys.Tab && _options.Length > 1)
+        {
+            for(int i = 0; i < _options.Length; i++)
+            {
+                if(_options[i].IsSelected())
+                {
+                    _options[i].Deselect();
+                    _options[(i + 1) % _options.Length].Select();
+                    return;
+                }
             }
         }
     }

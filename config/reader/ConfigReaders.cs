@@ -10,7 +10,7 @@ namespace DistinctDamageDescriptionsSDV.Config.Reader;
 
 internal class DamageDistributionConfigReader : DistributionConfigReader<IDamageDistribution>
 {
-    public DamageDistributionConfigReader(string name, string[] configList, IDDDConfiguration<IDamageDistribution> config) : base(name, configList, config, true, (dict) => new DamageDistribution(dict)) {}
+    public DamageDistributionConfigReader(string name, Func<string[]> configList, IDDDConfiguration<IDamageDistribution> config) : base(name, configList, config, true, (dict) => new DamageDistribution(dict)) {}
 
     protected override bool ValidateEntry(string s)
     {
@@ -25,7 +25,7 @@ internal class DamageDistributionConfigReader : DistributionConfigReader<IDamage
 
 internal sealed class ArmorResistancesConfigReader : DistributionConfigReader<IArmorResistances>
 {
-    public ArmorResistancesConfigReader() : base("Armor Resistances", DistinctDamageDescriptions.Config.Resistances.ClothesResistances, DDDConfigurations.Armors, true, (dict) => new ArmorResistances(dict)) {}
+    public ArmorResistancesConfigReader() : base("Armor Resistances", () => DistinctDamageDescriptions.Config.Resistances.ClothesResistances, DDDConfigurations.Armors, true, (dict) => new ArmorResistances(dict)) {}
 
     protected override bool PostValidation(IDictionary<IDDDDamageType, float> dict)
     {
@@ -40,17 +40,17 @@ internal sealed class ArmorResistancesConfigReader : DistributionConfigReader<IA
 
 internal sealed class ResistancesConfigReader : MapParsingConfigReader<IResistances>
 {
-    public ResistancesConfigReader() : base("Monster Resistances", DistinctDamageDescriptions.Config.Resistances.MonsterResistances, DDDConfigurations.MonsterResistances, true) {}
+    public ResistancesConfigReader() : base("Monster Resistances", () => DistinctDamageDescriptions.Config.Resistances.MonsterResistances, DDDConfigurations.MonsterResistances, true) {}
 
     protected override IResistances ParseEntry(string s, string[] additionalInfo)
     {
         if(!ConfigReadingRegex.RESIST_REGEX.IsMatch(s))
         {
-            throw new FormatException($"{s} is a malformed set of resistances!");
+            ConfigReadingUtilities.ThrowFormatException($"{s} is a malformed set of resistances!");
         }
         if(!ConfigReadingRegex.IMMUNITY_REGEX.IsMatch(additionalInfo[0]))
         {
-            throw new FormatException($"{additionalInfo[0]} is a malformed list of immunities!");
+            ConfigReadingUtilities.ThrowFormatException($"{additionalInfo[0]} is a malformed list of immunities!");
         }
         IDictionary<IDDDDamageType, float> dict = ConfigReadingUtilities.ParseMap(this, s, ConfigReadingUtilities.ParseDamageType, float.Parse);
         if(additionalInfo[0].Equals("[]"))
@@ -106,7 +106,7 @@ internal sealed class SingleDamageDistributionConfigReader : DDDSingleStringConf
         }
         else
         {
-            throw new FormatException($"DDD's {GetName()} has weights that do not add to 1! Check config!");
+            ConfigReadingUtilities.ThrowFormatException($"DDD's {GetName()} has weights that do not add to 1! Check config!");
         }
     }
 }
