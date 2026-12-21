@@ -1,3 +1,5 @@
+![](https://raw.githubusercontent.com/yeelp/Distinct-Damage-Descriptions-SDV-Edition/refs/heads/master/dddtitle.png)
+
 # Distinct Damage Descriptions: SDV Edition
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/X8X5G4LPG)
