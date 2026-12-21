@@ -1,0 +1,10 @@
+{
+  "Name": "Distinct Damage Descriptions - SDV",
+  "Author": "Yeelp",
+  "Version": "1.0.0",
+  "Description": "Bringing TTRPG flavoured combat to Stardew Valley!",
+  "UniqueID": "yeelp.distinctdamagedescriptionssdv",
+  "EntryDll": "DistinctDamageDescriptionsSDV.dll",
+  "MinimumApiVersion": "3.0.0",
+  "UpdateKeys": []
+}
